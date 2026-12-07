@@ -41,6 +41,24 @@ generation or completed removal under `$XDG_STATE_HOME/plainroot/auth`
 identifiers only. If the keyring rolls back a write or an exchange has an
 uncertain outcome, Auth requires a fresh sign-in before using the profile.
 
-Use `just test-project plainroot-auth` from the API workspace after enabling
-tests. The credential tests run on a private session bus and seed only
-synthetic values.
+## Build and test
+
+Install C11 and C++23 compilers, Meson 1.3 or newer, Ninja, and pkg-config.
+The build needs development packages for GIO (`gio-2.0`), libsecret
+(`libsecret-1`), Jansson (`jansson`), and Plainroot Net (`plainroot-net`).
+The credential tests also need Python 3 and `dbus-run-session`.
+
+```sh
+meson setup build -Dbuild_tests=true
+meson compile -C build
+meson test -C build --print-errorlogs
+meson install -C build --no-rebuild --destdir "$PWD/stage"
+```
+
+The credential fixtures use private session buses and synthetic values. From
+the API workspace, `just test-project plainroot-auth` runs the same tests
+after building the workspace with tests enabled.
+
+This repository owns Auth's [changelog](CHANGELOG.md) and releases. The
+[Plainroot API workspace](https://github.com/LineageWorks/plainroot-api) pins
+the Auth commit it builds and stages.
