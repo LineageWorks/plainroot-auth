@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Configure the private keyring tests on the declared minimum Meson 1.3.
+
+
 - Build and release Plainroot Auth from its own repository. The Plainroot API
   workspace selects an exact Auth commit for its staged SDK.
 

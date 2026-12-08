@@ -74,13 +74,13 @@ test('GitHub device authorization against a fake provider',
 
 if python.found() and private_bus.found()
   test('Private Secret Service credential lifecycle', private_bus,
-    args: ['--', python, files('tests/keyring_fixture.py'), keyring_test, device_fixture],
+    args: ['--', python.full_path(), files('tests/keyring_fixture.py'), keyring_test, device_fixture],
     env: ['XDG_DATA_HOME=' + no_activation, 'XDG_DATA_DIRS=' + no_activation],
     timeout: 30,
   )
   test('GitHub OAuth refresh rotation and recovery',
     private_bus,
-    args: ['--', python, files('tests/oauth_keyring_fixture.py'), keyring_test, device_fixture],
+    args: ['--', python.full_path(), files('tests/oauth_keyring_fixture.py'), keyring_test, device_fixture],
     env: ['XDG_DATA_HOME=' + no_activation, 'XDG_DATA_DIRS=' + no_activation,
           'PYTHONDONTWRITEBYTECODE=1'],
     timeout: 30,
